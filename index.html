@@ -110,6 +110,19 @@
   #join .btn.primary{background:var(--sun);color:var(--ink)}
   #join .btn.ghost{background:transparent;color:var(--paper)}
 
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin-top:40px;align-items:start}
+  .ways h3,.msg h3{font-size:26px;color:var(--sun);margin-bottom:16px}
+  .way{display:block;text-decoration:none;border:2px solid rgba(255,253,248,.35);border-radius:18px;padding:16px 20px;margin-bottom:12px}
+  .way:hover{border-color:var(--sun)}
+  .way .k{display:block;font:800 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,253,248,.75);margin-bottom:6px}
+  .way .v{display:block;font:600 22px/1.2 var(--display);color:var(--sun);word-break:break-all}
+  .small{font-size:16px;margin:16px 0 0;color:rgba(255,253,248,.85)}
+  .msg{background:var(--paper);color:var(--ink);border-radius:24px;padding:26px;display:grid;gap:14px}
+  .msg label{display:grid;gap:6px;font-weight:800;font-size:15px}
+  .msg input,.msg textarea{font:400 17px/1.4 var(--body);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:11px 13px;width:100%}
+  .msg input:focus,.msg textarea:focus{outline:3px solid var(--sun);outline-offset:1px}
+  #join .msg .btn.primary{justify-self:start;background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 5px 0 var(--sun);cursor:pointer}
+  .thanks{background:var(--mint);border-radius:12px;padding:12px 14px;font-weight:800}
   footer{background:var(--sun);padding:34px 0;border-top:3px solid var(--ink);font-size:15px}
   footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
   footer img{height:40px;width:auto}
@@ -120,6 +133,7 @@
     .hero-art{max-width:300px;order:-1}
     .cards,.groups{grid-template-columns:repeat(2,1fr)}
     .steps{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
   }
   @media (max-width:640px){
     nav a{display:none}
@@ -283,9 +297,39 @@
           <p lang="zh">家里有旧书？可以捐给孩子们的书摊。</p>
         </div>
       </div>
-      <div class="contact">
-        <a class="btn primary" href="mailto:hello@readgarden.org">hello@readgarden.org</a>
-        <a class="btn ghost" href="https://www.instagram.com/readgarden/">Instagram @readgarden</a>
+      <div class="contact-grid">
+        <div class="ways">
+          <h3 lang="en">Get in touch</h3><h3 lang="zh">联系我们</h3>
+          <a class="way" href="mailto:hello@readgarden.org">
+            <span class="k" lang="en">Email</span><span class="k" lang="zh">邮件</span>
+            <span class="v">hello@readgarden.org</span>
+          </a>
+          <a class="way" href="https://www.instagram.com/readgarden/">
+            <span class="k">Instagram</span>
+            <span class="v">@readgarden</span>
+          </a>
+          <p class="small" lang="en">Or leave a message with the form. We usually reply within a few days.</p>
+          <p class="small" lang="zh">也可以填写留言表，我们一般几天内回复。</p>
+        </div>
+        <form class="msg" action="https://formsubmit.co/readgarden.club@gmail.com" method="POST">
+          <div class="thanks" id="thanks" hidden>
+            <span lang="en">Thank you! Your message was sent. We'll be in touch soon.</span>
+            <span lang="zh">谢谢！留言已经发出，我们会尽快联系你。</span>
+          </div>
+          <input type="hidden" name="_subject" value="New message from readgarden.org">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://readgarden.org/?sent=1#join">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <label><span lang="en">Your name</span><span lang="zh">你的名字</span>
+            <input type="text" name="name" required autocomplete="name"></label>
+          <label><span lang="en">Your email</span><span lang="zh">你的邮箱</span>
+            <input type="email" name="email" required autocomplete="email"></label>
+          <label><span lang="en">Child's age (optional)</span><span lang="zh">孩子的年龄（可不填）</span>
+            <input type="text" name="child_age"></label>
+          <label><span lang="en">Message</span><span lang="zh">留言</span>
+            <textarea name="message" rows="4" required></textarea></label>
+          <button class="btn primary" type="submit"><span lang="en">Send message</span><span lang="zh">发送留言</span></button>
+        </form>
       </div>
     </div>
   </section>
@@ -310,6 +354,7 @@
     var saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
     var q=new URLSearchParams(location.search).get("lang");
     set(q==="zh"||q==="en" ? q : saved || ((navigator.language||"").toLowerCase().indexOf("zh")===0 ? "zh" : "en"));
+    if(new URLSearchParams(location.search).get("sent")){var t=document.getElementById("thanks"); if(t) t.hidden=false;}
     document.querySelectorAll(".lang button").forEach(function(b){
       b.addEventListener("click",function(){set(b.dataset.set); try{localStorage.setItem(KEY,b.dataset.set)}catch(e){}});
     });
