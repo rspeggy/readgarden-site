@@ -54,6 +54,7 @@
   h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0}
   html[data-lang="zh"] h1, html[data-lang="zh"] h2, html[data-lang="zh"] h3{font-family:"Noto Sans SC",var(--display);font-weight:700}
   h1{font-size:clamp(44px,7vw,76px);letter-spacing:-.01em}
+  html[data-lang="zh"] h1{font-size:clamp(38px,5.4vw,60px)}
   .hero p.lead{font-size:21px;max-width:30em;margin:18px 0 0}
   .hero .zh-line{font:700 22px/1.4 "Noto Sans SC",sans-serif;margin:10px 0 0}
   .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
@@ -162,7 +163,6 @@
         <h1 lang="zh">故事在这里长大。</h1>
         <p class="lead" lang="en">We listen to long novels together, one chapter at a time. A short Chinese story is part of every meeting, and the kids raise the money for it themselves.</p>
         <p class="lead" lang="zh">我们一起听长篇小说，每次读一章。每次活动都有一小段中文故事。活动的钱，由孩子们自己去挣。</p>
-        <p class="zh-line" lang="en">我们一起听故事。</p>
         <div class="cta">
           <a class="btn primary" href="#join" lang="en">Join us</a>
           <a class="btn primary" href="#join" lang="zh">加入我们</a>
@@ -222,22 +222,22 @@
       <div class="groups">
         <div class="group">
           <img src="assets/readgarden-group-seeds.svg" alt="" width="132" height="132">
-          <h3>Seeds</h3><p class="zh">种子组</p>
+          <h3 lang="en">Seeds</h3><h3 lang="zh">种子组</h3>
           <span class="age" lang="en">Ages coming soon</span><span class="age" lang="zh">年龄待定</span>
         </div>
         <div class="group">
           <img src="assets/readgarden-group-sprouts.svg" alt="" width="132" height="132">
-          <h3>Sprouts</h3><p class="zh">幼苗组</p>
+          <h3 lang="en">Sprouts</h3><h3 lang="zh">幼苗组</h3>
           <span class="age" lang="en">Ages coming soon</span><span class="age" lang="zh">年龄待定</span>
         </div>
         <div class="group">
           <img src="assets/readgarden-group-blooms.svg" alt="" width="132" height="132">
-          <h3>Blooms</h3><p class="zh">花朵组</p>
+          <h3 lang="en">Blooms</h3><h3 lang="zh">花朵组</h3>
           <span class="age" lang="en">Ages coming soon</span><span class="age" lang="zh">年龄待定</span>
         </div>
         <div class="group">
           <img src="assets/readgarden-group-trees.svg" alt="" width="132" height="132">
-          <h3>Trees</h3><p class="zh">大树组</p>
+          <h3 lang="en">Trees</h3><h3 lang="zh">大树组</h3>
           <span class="age" lang="en">Ages coming soon</span><span class="age" lang="zh">年龄待定</span>
         </div>
       </div>
@@ -247,7 +247,7 @@
   <section id="chinese">
     <div class="wrap">
       <div class="zh-block">
-        <div class="big" aria-hidden="true">中文</div>
+        <div class="big" aria-hidden="true"><span lang="en">10 min</span><span lang="zh">10 分钟</span></div>
         <div>
           <h2 lang="en">A little Chinese, every time</h2>
           <h2 lang="zh">每次一点点中文</h2>
